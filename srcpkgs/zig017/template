@@ -1,37 +1,26 @@
 # Template file for 'zig017'
-#
-# Side-by-side install of the Zig 0.17 bootstrap compiler, used by packages
-# that need a newer Zig than the one provided by 'zig'. Everything lives
-# under /usr/lib/zig-0.17, only /usr/bin/zig-0.17 is exposed.
 pkgname=zig017
 version=0.17.0
-revision=1
-archs="x86_64* aarch64*"
-nostrip=yes
-nopie=yes
+revision=2
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr/lib/zig-0.17 -DZIG_TARGET_MCPU=baseline"
+make_cmd=make
+makedepends="clang22-devel llvm22-devel lld22-devel libxml2-devel libzstd-devel ncurses-devel zlib-devel"
 short_desc="Programming language designed for robustness, optimality, and clarity (0.17)"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="MIT"
 homepage="https://ziglang.org"
+distfiles="https://ziglang.org/download/${version}/zig-${version}.tar.xz"
+checksum=b6c7f1728f043700d6529bac980800792f824256a9d2f1839b3d62beed0b8abd
+nopie=yes
+nocross=yes
 
-case "$XBPS_TARGET_MACHINE" in
-x86_64*)
-	distfiles="https://ziglang.org/download/${version}/zig-x86_64-linux-${version}.tar.xz"
-	checksum=1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026
-	;;
-aarch64*)
-	distfiles="https://ziglang.org/download/${version}/zig-aarch64-linux-${version}.tar.xz"
-	checksum=9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8
-	;;
-*)
-	broken="No prebuilt Zig binaries for this target"
-	;;
-esac
+export CMAKE_GENERATOR="Unix Makefiles"
+export ZIG_GLOBAL_CACHE_DIR=/host/zig-bootstrap-017
 
-do_install() {
-	vmkdir usr/lib/zig-0.17
-	vcopy zig usr/lib/zig-0.17
-	vcopy lib usr/lib/zig-0.17
+post_install() {
+	mv "${DESTDIR}"/usr/lib/zig-0.17/bin/zig "${DESTDIR}"/usr/lib/zig-0.17/zig
+	rmdir "${DESTDIR}"/usr/lib/zig-0.17/bin
 	vmkdir usr/bin
 	ln -sfr "${DESTDIR}"/usr/lib/zig-0.17/zig "${DESTDIR}"/usr/bin/zig-0.17
 	vlicense LICENSE
