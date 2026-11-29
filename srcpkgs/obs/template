@@ -1,6 +1,6 @@
 # Template file for 'obs'
 pkgname=obs
-version=33.0.1
+version=33.0.3
 revision=1
 archs="i686* x86_64* ppc64le* aarch64* riscv64*"
 build_style=cmake
@@ -27,7 +27,7 @@ license="GPL-2.0-or-later"
 homepage="https://obsproject.com"
 changelog="https://github.com/obsproject/obs-studio/releases"
 distfiles="https://github.com/obsproject/obs-studio/archive/refs/tags/$version.tar.gz"
-checksum=9174ee0e3677c92d0d060bdce4c5d44dfee9fd3afddfb6333f098fd029b8de2b
+checksum=b0eff217a972e1dd9951ce24d66595c723dde847461b16de07eb33d75ec34659
 
 build_options="luajit qsv nvenc"
 case $XBPS_TARGET_MACHINE in
