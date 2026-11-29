@@ -1,6 +1,6 @@
 # Template file for 'goose'
 pkgname=goose
-version=1.59.2
+version=1.61.1
 revision=1
 build_style=cargo
 configure_args="--package goose-cli"
@@ -12,7 +12,7 @@ license="Apache-2.0"
 homepage="https://github.com/aaif-goose/goose"
 changelog="https://github.com/aaif-goose/goose/releases"
 distfiles="https://github.com/aaif-goose/goose/archive/refs/tags/v${version}.tar.gz"
-checksum=d12f7c727306ab07789b0bb5513f0b70c72d7e8032aaddc05bb1d1fc3e8ed9ba
+checksum=fe323170387ee7418f745b59b93fba5b1749ea85c6e8a1cf49d28521e9d817b4
 
 do_install() {
 	vbin target/${RUST_TARGET}/release/goose
