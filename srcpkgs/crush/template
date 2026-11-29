@@ -1,6 +1,6 @@
 # Template file for 'crush'
 pkgname=crush
-version=0.101.0
+version=0.104.0
 revision=1
 build_style=go
 build_helper=qemu
@@ -12,7 +12,7 @@ maintainer="BlackScorp <cccpmik@gmail.com>"
 license="FSL-1.1-MIT"
 homepage="https://github.com/charmbracelet/crush"
 distfiles="https://github.com/charmbracelet/crush/archive/refs/tags/v${version}.tar.gz"
-checksum=90f6ee246b440ea537d42bdc72f495f997a9f9dbea98d15d47eb2eef9d377966
+checksum=10a6a60bcb75007eb2b9688ce0e7ef277d4deb338e31551f0ff687e0bbdfca40
 
 export CGO_ENABLED=0
 
