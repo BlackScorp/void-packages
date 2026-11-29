@@ -1,6 +1,6 @@
 # Template file for 'mangowc'
 pkgname=mangowc
-version=0.18.5
+version=0.19.4
 revision=1
 conf_files="/etc/mango/config.conf"
 build_style=meson
@@ -13,7 +13,7 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/mangowm/mango"
 changelog="https://github.com/mangowm/mango/releases"
 distfiles="https://github.com/mangowm/mango/archive/refs/tags/${version}.tar.gz"
-checksum=f8655db6685478ef1500710033217c13e5ce3a444516f4e3ad112c771074b151
+checksum=c4573ab52e76d38850d2b5e6982fcf16ee1f664cb327bd88a5b05f26676642fa
 
 build_options="xwayland"
 desc_option_xwayland="Enable Xwayland support"
